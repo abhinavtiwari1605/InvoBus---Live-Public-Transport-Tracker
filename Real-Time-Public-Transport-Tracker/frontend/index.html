@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoBus</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-bus-simple"></i></div>
+      <div class="logo-name">Invo<span>Bus</span></div>
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="about">About</a></li>
+      <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#" class="mob-link active" data-page="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#" class="mob-link" data-page="about"><i class="fa-solid fa-circle-info"></i> About</a>
+    <a href="#" class="mob-link" data-page="contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- HOME / SEARCH PAGE -->
+  <section class="page active" id="page-home">
+
+    <div class="hero-chip"><i class="fa-solid fa-location-dot"></i> Live Route Finder</div>
+    <h1 class="page-heading">Where are you<br><span>headed today?</span></h1>
+    <p class="page-sub">Find buses running between any two stops in seconds.</p>
+
+    <div class="search-card">
+      <div class="field-label">From</div>
+      <div class="autocomplete-wrap">
+        <div class="inp-wrap" id="from-wrap">
+          <div class="dot from"></div>
+          <input id="from-input" type="text" placeholder="Starting stop" autocomplete="off">
+        </div>
+        <div class="autocomplete-dropdown" id="from-dropdown"></div>
+        </div>
+
+      <div class="swap-row">
+        <div class="swap-line"></div>
+        <button class="swap-btn" id="swap-btn">
+          <i class="fa-solid fa-arrows-up-down"></i>
+        </button>
+        <div class="swap-line"></div>
+      </div>
+
+      <div class="field-label">To</div>
+      <div class="autocomplete-wrap">
+        <div class="inp-wrap" id="to-wrap">
+          <div class="dot to"></div>
+          <input id="to-input" type="text" placeholder="Destination stop" autocomplete="off">
+        </div>
+        <div class="autocomplete-dropdown" id="to-dropdown"></div>
+      </div>
+
+      <div class="alert" id="alert-box">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="alert-text"></span>
+      </div>
+
+      <button class="search-btn" id="search-btn">
+        <i class="fa-solid fa-magnifying-glass"></i> Search Buses
+      </button>
+      <div class="tip">Enter stop names exactly as they appear on the board.</div>
+    </div>
+
+    <!-- RESULTS (nested inside home page) -->
+    <div id="results-panel" class="results-panel" style="display:none;">
+      <div class="results-header">
+        <button class="back-btn" id="back-btn">
+          <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+        <div class="route-label" id="route-label"></div>
+      </div>
+      <div id="bus-container"></div>
+    </div>
+
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section class="page" id="page-about">
+    <div class="info-page">
+      <div class="info-badge"><i class="fa-solid fa-circle-info"></i></div>
+      <h2 class="info-heading">About InvoBus</h2>
+      <p class="info-sub">Making city transit effortless for everyone.</p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Real-Time Tracking</h3>
+          <p>Know exactly where your bus is before you even step outside. Live GPS data, updated every 15 seconds.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-route"></i></div>
+          <h3>Smart Routes</h3>
+          <p>Our engine finds the fastest connections across hundreds of stops, factoring in live traffic and delays.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Reliable Data</h3>
+          <p>Partnered with city transit authorities to bring you schedules you can actually trust every day.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h3>Works Everywhere</h3>
+          <p>Fully responsive on any device — phone, tablet, or desktop. No app download needed.</p>
+        </div>
+      </div>
+
+      <div class="mission-block">
+        <h3>Our Mission</h3>
+        <p>InvoBus was built with one goal: make public transport as easy to navigate as a Google search. We believe transit information should be free, fast, and always at your fingertips.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section class="page" id="page-contact">
+    <div class="info-page">
+      <div class="info-badge"><i class="fa-solid fa-envelope"></i></div>
+      <h2 class="info-heading">Get in Touch</h2>
+      <p class="info-sub">We'd love to hear from you — questions, feedback, or just a hello.</p>
+
+      <div class="contact-layout">
+        <div class="contact-form-wrap">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" class="form-input" placeholder="Jane Smith">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-input" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" class="form-input" placeholder="Route suggestion, bug report…">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea class="form-input" rows="4" placeholder="Tell us more…"></textarea>
+          </div>
+          <button class="search-btn" id="contact-send-btn">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+          <div class="contact-success" id="contact-success">
+            <i class="fa-solid fa-circle-check"></i> Message sent! We'll get back to you soon.
+          </div>
+        </div>
+
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <strong>Office</strong>
+              <p>12 Transit Lane, City Centre</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <p>hello@invobus.app</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <strong>Support Hours</strong>
+              <p>Mon–Sat, 8 AM – 8 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
